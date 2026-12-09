@@ -1,0 +1,1 @@
+Example publisher technical bulletin REF-17. The Example sensor has a verified range of 500 metres.

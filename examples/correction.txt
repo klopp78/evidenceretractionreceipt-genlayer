@@ -1,0 +1,1 @@
+Correction for REF-17: The Example sensor range was overstated. Correct range: 50 metres.
