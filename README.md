@@ -72,7 +72,7 @@ The main Studio was rate-limited during deployment and did not list validators.
 3. Call `assess_notice` with the correction URL and digest, expected_revision 0.
    Wait for finalized successful execution, then read that exact returned receipt.
    Expected classification: corrected; replacement: `Correct range: 50 metres.`
-4. Optionally assess the withdrawal with expected_revision 1. Verify withdrawn
+4. Optionally assess `withdrawal-explicit.txt` with expected_revision 1. Verify withdrawn
    status and both original receipts still readable. Reuse must fail.
 
 No private keys are needed in this repository. Studio signing stays in the user's
@@ -118,3 +118,24 @@ npm run verify
 The verifier reads deployed source, historical records, complete commitments,
 transaction-specific returns, inputs, senders, zero attached transfer value and
 successful finalized consensus. It sends no transaction and uses no signing key.
+
+## Verified live run
+
+The public synthetic flow completed with source and state readback checked at
+2026-12-09T16:19:19Z. `deployments/live-proof.json` contains the complete baseline,
+two immutable assessments and transaction proof. Final record is `withdrawn`,
+revision 2. The first receipt remains `corrected` with replacement
+`Correct range: 50 metres.` All successful transactions attached zero transfer
+value and ran Normal Full Consensus; only test-network fees were paid.
+
+- Deploy: `0xc4d50078ec810ce2d8a62c6de3007950dcefd53c0be23563ea36050b53770328`
+- Register: `0x64671c690b5f57387d53ca99c7d4f341e4e34fae5b78b7f6bbbad4eff534d478`
+- Correct: `0xd79ea96eda268c31b6dfd6662a6a62157070818255689438a1e9770061f90117`
+- Withdraw: `0xb0d0d80c2c05e81d390024ddcc357964c35f98e8fe857a506d6cef5686a58f1b`
+
+One short-notice attempt, `0x8ff39fc0cfdd140fc6d97db2cdf6b00c3d26f9b906ddefbfabc9dbb1c2fe59aa`,
+finalized **undetermined**, not accepted. No receipt from it persisted. The later
+retry used a new immutable fixture explicitly quoting the original statement;
+the contract and validator rules stayed unchanged. This failure is included in
+the proof, not hidden or counted as successful. Runtime LLM disagreement remains
+a liveness limitation; an assessment cannot be forced through by its owner.

@@ -11,5 +11,6 @@
   "execution": "FINISHED_WITH_RETURN",
   "ci": "https://github.com/klopp78/evidenceretractionreceipt-genlayer/actions/runs/48344057360",
   "official_direct_mode_tests_passed": 45,
-  "workflow_status": "registration_sent_verification_pending"
+  "workflow_status": "register_correct_withdraw_finalized_source_and_state_verified",
+  "verification": "deployments/live-proof.json"
 }

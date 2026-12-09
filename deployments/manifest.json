@@ -1,0 +1,41 @@
+{
+  "address": "0x9fC42a452323AbA54dEBEd80EB58b080c04096C1",
+  "chain_id": 61997,
+  "network": "Studio Next / Studio Devnet",
+  "rpc": "https://studio-dev.genlayer.com/api",
+  "explorer": "https://explorer-studio-next.genlayer.com",
+  "source_commit": "56eb1e9deb751bc8b2b75b32aa6a29f985452893",
+  "record_id": "err_33042d12241fe4b3059cd1ec75412ece6c5d2564f141e9d1bb26814cd46ce594",
+  "receipt_ids": [
+    "ern_28346f6a44caaa65704e9ea3f90435c42444409733c66f0dbaf6271ba4412bb6",
+    "ern_d8379cb4d6aa84891115591b05eb715fdcc8f5cbe177ea2c649f138d53ff98a9"
+  ],
+  "transactions": [
+    {"method": "deploy", "hash": "0xc4d50078ec810ce2d8a62c6de3007950dcefd53c0be23563ea36050b53770328"},
+    {
+      "method": "register",
+      "hash": "0x64671c690b5f57387d53ca99c7d4f341e4e34fae5b78b7f6bbbad4eff534d478",
+      "returned_id": "err_33042d12241fe4b3059cd1ec75412ece6c5d2564f141e9d1bb26814cd46ce594",
+      "args": ["REF-17", "Example sensor / synthetic public fixture", "https://raw.githubusercontent.com/klopp78/evidenceretractionreceipt-genlayer/56eb1e9deb751bc8b2b75b32aa6a29f985452893/examples/original.txt", "33ee19bc6f16156849f6e089f452c8da089f3219e0018b33030bdd91bf0c3698", "The Example sensor has a verified range of 500 metres.", 1796918961]
+    },
+    {
+      "method": "assess_notice",
+      "hash": "0xd79ea96eda268c31b6dfd6662a6a62157070818255689438a1e9770061f90117",
+      "returned_id": "ern_28346f6a44caaa65704e9ea3f90435c42444409733c66f0dbaf6271ba4412bb6",
+      "args": ["err_33042d12241fe4b3059cd1ec75412ece6c5d2564f141e9d1bb26814cd46ce594", "https://raw.githubusercontent.com/klopp78/evidenceretractionreceipt-genlayer/56eb1e9deb751bc8b2b75b32aa6a29f985452893/examples/correction.txt", "3e8cf64b9c2ef9f3526a5d62baef5b5867043d4c639e7a8032371ab04529d292", 0]
+    },
+    {
+      "method": "assess_notice",
+      "hash": "0xb0d0d80c2c05e81d390024ddcc357964c35f98e8fe857a506d6cef5686a58f1b",
+      "returned_id": "ern_d8379cb4d6aa84891115591b05eb715fdcc8f5cbe177ea2c649f138d53ff98a9",
+      "args": ["err_33042d12241fe4b3059cd1ec75412ece6c5d2564f141e9d1bb26814cd46ce594", "https://raw.githubusercontent.com/klopp78/evidenceretractionreceipt-genlayer/2294e1f074871b9893d84854d7f5bf62f0ae71b0/examples/withdrawal-explicit.txt", "d657fbbb50db40b4f342530e369aed833b960bdd4b8cfd6ab270377b8191b277", 1]
+    }
+  ],
+  "failed_attempts": [
+    {
+      "hash": "0x8ff39fc0cfdd140fc6d97db2cdf6b00c3d26f9b906ddefbfabc9dbb1c2fe59aa",
+      "reason": "Initial short withdrawal notice did not reach validator consensus. Not counted as a successful write. No consensus rule or contract source was changed for the explicit-notice retry.",
+      "uncommitted_receipt_id": "ern_e0aeb22acdde1b2b43e0538da302f6a26d9c2abac1f4b26dea571aa8f272a84a"
+    }
+  ]
+}

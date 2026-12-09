@@ -76,6 +76,11 @@ for(const entry of config.failed_attempts||[]){
   assert.notEqual(tx.lifecycle.outcome,'accepted');
   assert.equal(tx.to_address.toLowerCase(),config.address.toLowerCase());
   assert.equal(BigInt(tx.fees.userValue),0n);
+  if(entry.uncommitted_receipt_id){
+    await sleep();
+    const absent=await client.readContract({address:config.address,functionName:'get_receipt',args:[entry.uncommitted_receipt_id],transactionHashVariant:TransactionHashVariant.LATEST_FINAL});
+    assert.equal(absent,'','Rejected leader receipt must not be persisted');
+  }
   failures.push({...entry,outcome:tx.lifecycle.outcome,status:tx.statusName,fees:tx.fees});
 }
 const proof={checked_at:new Date().toISOString(),...config,source_matched:true,
