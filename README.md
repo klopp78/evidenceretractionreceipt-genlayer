@@ -60,7 +60,9 @@ canonical bodies. They are not guessed from a global 'latest' value.
 `examples/original.txt`, `examples/correction.txt` and `examples/withdrawal.txt`
 are deliberately fictional fixtures, not real manufacturer evidence. Serve them
 from the same HTTPS hostname at a fixed commit, calculate the raw-byte SHA-256 of
-each file, and use the Studio Normal (Full Consensus) mode on Studionet 61999:
+each file, and use Studio Normal (Full Consensus) mode. This deployment uses
+**Studio Next / Studio Devnet, chain 61997**, not the main Studio chain 61999.
+The main Studio was rate-limited during deployment and did not list validators.
 
 1. Register `REF-17`, subject `Example sensor / test fixture`, the original URL,
    its digest, claim `The Example sensor has a verified range of 500 metres.`,
@@ -74,8 +76,14 @@ each file, and use the Studio Normal (Full Consensus) mode on Studionet 61999:
    status and both original receipts still readable. Reuse must fail.
 
 No private keys are needed in this repository. Studio signing stays in the user's
-browser. Deployments and live evidence are recorded only after actual verification;
-no deployment or transaction is claimed merely because these instructions exist.
+browser. `deployments/deployment.json` records the actual instance and successful
+deployment. The complete live workflow is recorded separately when verified; do
+not infer completion merely from the instructions above.
+
+Deployed contract: [Studio Next Explorer](https://explorer-studio-next.genlayer.com/address/0x9fC42a452323AbA54dEBEd80EB58b080c04096C1).
+Source commit: `56eb1e9deb751bc8b2b75b32aa6a29f985452893`.
+Full source compared after CRLF-to-LF and trailing-whitespace normalization:
+14,281 characters, SHA-256 `209806fc64681aead3c4bad7c993825bdc7f53d9ac5ee377f783682dc3fa7f7d`.
 
 ## Tests
 
@@ -95,3 +103,18 @@ Tests cover commitments, full bodies, source changes and missing evidence,
 unsupported model classifications/quotes/replacements, validator disagreement,
 URL authorities, same-host constraints, authorization, replay, expiry recovery,
 retry history, concurrent registration IDs, pagination and closure serialization.
+
+Public run [48344057360](https://github.com/klopp78/evidenceretractionreceipt-genlayer/actions/runs/48344057360)
+passed all **45 official Direct Mode tests**. Local Python syntax compilation
+also passed. This is not a claim that the full GenVM semantic linter ran.
+
+Read-only verification, once `deployments/manifest.json` records the completed run:
+
+```sh
+npm ci --ignore-scripts --omit=dev
+npm run verify
+```
+
+The verifier reads deployed source, historical records, complete commitments,
+transaction-specific returns, inputs, senders, zero attached transfer value and
+successful finalized consensus. It sends no transaction and uses no signing key.

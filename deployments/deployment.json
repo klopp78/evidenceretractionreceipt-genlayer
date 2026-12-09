@@ -1,0 +1,15 @@
+{
+  "address": "0x9fC42a452323AbA54dEBEd80EB58b080c04096C1",
+  "chain_id": 61997,
+  "network": "Studio Next / Studio Devnet",
+  "rpc": "https://studio-dev.genlayer.com/api",
+  "explorer": "https://explorer-studio-next.genlayer.com",
+  "version": "evidence-retraction.v1",
+  "source_commit": "56eb1e9deb751bc8b2b75b32aa6a29f985452893",
+  "deploy_transaction": "0xc4d50078ec810ce2d8a62c6de3007950dcefd53c0be23563ea36050b53770328",
+  "deployment_status": "FINALIZED",
+  "execution": "FINISHED_WITH_RETURN",
+  "ci": "https://github.com/klopp78/evidenceretractionreceipt-genlayer/actions/runs/48344057360",
+  "official_direct_mode_tests_passed": 45,
+  "workflow_status": "registration_sent_verification_pending"
+}

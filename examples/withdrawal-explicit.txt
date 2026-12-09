@@ -1,0 +1,4 @@
+Synthetic publisher notice for the Example sensor technical bulletin REF-17.
+This notice retracts the original bulletin REF-17, specifically the exact statement: "The Example sensor has a verified range of 500 metres."
+We withdraw that entire original statement. Do not rely on the claimed verified range of 500 metres. This is an explicit retraction of the original range claim, not a new claim or a replacement specification.
+This notice describes only a fictional test fixture and makes no assertion about a real product or publisher.
